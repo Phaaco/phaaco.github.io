@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NemoNoon 네모눈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800;900&family=Noto+Sans+KR:wght@400;500;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a small clinical-software studio: clear, trustworthy, a little warm
+   IDEA   the NemoNoon mark is an astigmatism test card; the site reads like a well-made eye clinic handout
+   PICTURE the logo drawn large with dial numbers on the home page; an iPad running ReadingSpeed on the app page
+   COLOUR white ground, logo purple #5b1f80 in full-width bands, gold #e8a51c accent; night #120b1c
+   TYPE   Gothic A1 900 display + Noto Sans KR text, Rubik for the wordmark
+   LAYOUT home: title + install buttons beside the big logo, then a purple ReadingSpeed band; phone stacks title, logo, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120b1c);--ink:light-dark(#1c1326,#f2edf8);--soft:light-dark(#5e5470,#bbb0cc);--pur:#5b1f80;--pur2:light-dark(#f3eef8,#1e1430);--gold:#e8a51c;--gold2:light-dark(#8a5d00,#f2c45a);--line:light-dark(#e2d9ec,#352850);--card:light-dark(#ffffff,#1a1129)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+svg{max-width:100%}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Gothic A1",sans-serif;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+h2{font-size:clamp(27px,3.4vw,38px);font-weight:900}
+h3{font-size:20px;font-weight:800}
+p{margin:.6em 0;max-width:66ch}
+.lead{font-size:17px;color:var(--soft)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;margin-right:auto;background:#fff;border-radius:8px;padding:3px 6px}
+.brand svg{width:84px;height:64px;display:block}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:8px 13px;border-radius:10px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--pur2)}
+.nav a[aria-current=page]{background:var(--pur);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.logobig{background:#fff;border-radius:24px;padding:clamp(14px,3vw,36px);border:1px solid var(--line)}
+.logobig svg{width:100%;height:auto;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:700 16px "Noto Sans KR",sans-serif}
+.btn.p{background:var(--pur);color:#fff}
+.btn.g{background:var(--gold);color:#1c1326}
+.btn.o{border-color:var(--pur);color:var(--ink);background:transparent}
+.btn.w{border-color:#ffffffb0;color:#fff;background:transparent}
+:root[data-theme=dark] .btn.o{border-color:#9b6fc4}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.nav a:focus-visible,.tab:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.purple{background:var(--pur);color:#fff}
+.purple .lead,.purple p{color:#eadff3}
+.pale{background:var(--pur2)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.fig{position:relative}
+.ipad svg{width:100%;height:auto;display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.cvt svg{width:100%;height:auto;display:block}
+.score td:last-child,.score th:last-child{text-align:right}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.card p{color:var(--soft);margin:.2em 0}
+.card .more{margin-top:auto;padding-top:10px;font-weight:700;color:var(--gold2);text-decoration:none}
+.view{display:none}.view.on{display:block}
+.list{list-style:none;padding:0;margin:14px 0;display:grid;gap:9px}
+.list li{padding-left:28px;position:relative}
+.list li::before{content:"";position:absolute;left:3px;top:.5em;width:13px;height:13px;border:3px solid var(--gold);border-radius:50% 50% 0 0;border-bottom:0;height:8px;top:.6em}
+.steps3{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px;counter-reset:s}
+.steps3 div{background:#ffffff14;border:1px solid #ffffff33;border-radius:14px;padding:12px 16px 12px 58px;counter-increment:s;position:relative}
+.steps3 div::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1c1326;font-weight:800;position:absolute;left:16px;top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tab{min-height:46px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.howto{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-top:12px}
+.howto ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:h;display:grid;gap:12px}
+.howto li{counter-increment:h;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
+.howto li::before{content:counter(h);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pur);color:#fff;font-weight:800}
+.howto b{color:var(--ink)}
+.urlbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--pur2);border-radius:12px;padding:12px 16px;margin-top:16px}
+.urlbox code{font:700 16px "Noto Sans KR",sans-serif;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft);font-size:14px}
+td:first-child{font-weight:700;white-space:nowrap}
+.note{font-size:13px;color:var(--soft)}
+.purple .note{color:#d9c8e8}
+.game{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin-top:24px}
+.game .fig{min-height:320px}
+.game .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.game .txt{padding:clamp(20px,3vw,34px)}
+.tag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--pur2);color:var(--ink);margin:0 6px 6px 0}
+.tag.live{background:var(--gold);color:#1c1326}
+.road{display:grid;margin-top:14px;border-left:3px solid var(--gold);padding-left:18px}
+.road div{padding:6px 0;position:relative}
+.road div::before{content:"";position:absolute;left:-26px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--gold)}
+.road div.done::before{background:var(--gold)}
+.road b{white-space:nowrap;margin-right:8px}
+.mean{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.mean div{border-top:4px solid var(--pur);padding-top:12px}
+.mean div:nth-child(3){border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#1c1326}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:16px;border-radius:12px;background:var(--pur2);margin-top:10px}
+.acct code{font:700 17px "Noto Sans KR",sans-serif;overflow-wrap:anywhere}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+html[data-lang=en] .ko,html:not([data-lang=en]) .en{display:none!important}
+.langbtn{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;margin-left:6px}
+.langbtn:hover{border-color:var(--pur)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.toast.on{opacity:1}
+footer{background:var(--pur);color:#eadff3}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:24px}
+footer h3{color:#fff;font-size:16px;position:absolute;left:16px;top:12px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:var(--gold)}
+footer .brand{display:inline-flex;margin:0}
+@media(max-width:860px){.hero .wrap,.split,.game{grid-template-columns:minmax(0,1fr)}.grid3,.mean{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .logobig{order:-1}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.brand svg{width:64px;height:50px}.nav a{padding:6px 9px;font-size:15px}table{font-size:14px}.game .fig{min-height:230px}.hero .logobig{order:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes swipe{0%,20%{transform:translateX(0);opacity:0}35%{opacity:1}80%{transform:translateX(-70px);opacity:1}100%{transform:translateX(-80px);opacity:0}}
+.finger{animation:swipe 3.2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="783 404 354 272">
+<g fill="none" stroke="#5b1f80" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M932 662 L797 662 L797 417 L1123 417 L1123 536"/>
+<path d="M932 662 Q865 625 810 553 Q848 507 885 477 A106 106 0 0 1 1059 477 Q1095 505 1123 536"/>
+<path d="M1078 538 A106 106 0 1 0 972 644" stroke-linecap="butt"/>
+</g>
+<path d="M913.3 539 A59.2 59.2 0 0 1 1031.7 539 L1016.7 539 A44.2 44.2 0 0 0 928.3 539Z" fill="#e8a51c"/>
+<g stroke="#e8a51c" stroke-width="1.6"><line x1="979.5" y1="539.0" x2="1004.5" y2="539.0"/><line x1="979.4" y1="538.1" x2="1004.2" y2="534.8"/><line x1="979.3" y1="537.2" x2="1003.4" y2="530.7"/><line x1="979.0" y1="536.3" x2="1002.1" y2="526.8"/><line x1="978.6" y1="535.5" x2="1000.2" y2="523.0"/><line x1="978.1" y1="534.7" x2="997.9" y2="519.5"/><line x1="977.4" y1="534.1" x2="995.1" y2="516.4"/><line x1="976.8" y1="533.4" x2="992.0" y2="513.6"/><line x1="976.0" y1="532.9" x2="988.5" y2="511.3"/><line x1="975.2" y1="532.5" x2="984.7" y2="509.4"/><line x1="974.3" y1="532.2" x2="980.8" y2="508.1"/><line x1="973.4" y1="532.1" x2="976.7" y2="507.3"/><line x1="972.5" y1="532.0" x2="972.5" y2="507.0"/><line x1="971.6" y1="532.1" x2="968.3" y2="507.3"/><line x1="970.7" y1="532.2" x2="964.2" y2="508.1"/><line x1="969.8" y1="532.5" x2="960.3" y2="509.4"/><line x1="969.0" y1="532.9" x2="956.5" y2="511.3"/><line x1="968.2" y1="533.4" x2="953.0" y2="513.6"/><line x1="967.6" y1="534.1" x2="949.9" y2="516.4"/><line x1="966.9" y1="534.7" x2="947.1" y2="519.5"/><line x1="966.4" y1="535.5" x2="944.8" y2="523.0"/><line x1="966.0" y1="536.3" x2="942.9" y2="526.8"/><line x1="965.7" y1="537.2" x2="941.6" y2="530.7"/><line x1="965.6" y1="538.1" x2="940.8" y2="534.8"/><line x1="965.5" y1="539.0" x2="940.5" y2="539.0"/></g>
+<path d="M963.5 539 A9 9 0 0 1 981.5 539Z" fill="#e8a51c"/><line x1="940" y1="538.6" x2="1005" y2="538.6" stroke="#e8a51c" stroke-width="1.8"/>
+<g font-family="Rubik,Gothic A1,sans-serif" font-weight="800" font-size="50" fill="#5b1f80"><text x="917" y="592" textLength="144" lengthAdjust="spacingAndGlyphs">Nemo</text><text x="994" y="643" textLength="129" lengthAdjust="spacingAndGlyphs">Noon</text></g></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="NemoNoon 홈"><svg viewBox="0 0 354 272"><use href="#logo" width="354" height="272"/></svg></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#home" data-v="home"><span class="ko">홈</span><span class="en">Home</span></a>
+      <a href="#readingspeed" data-v="readingspeed">ReadingSpeed</a>
+      <a href="#colorvision" data-v="colorvision"><span class="ko">색각검사</span><span class="en">Color Vision</span></a>
+      <a href="#about" data-v="about"><span class="ko">회사 소개</span><span class="en">About</span></a>
+      <a href="#donate" data-v="donate"><span class="ko">후원</span><span class="en">Support</span></a>
+      <button class="langbtn" type="button" id="lang" aria-label="Language"><span class="ko">EN</span><span class="en">한국어</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<div class="ko" lang="ko">
+  <div class="band hero">
+    <div class="wrap">
+      <div>
+        <h1>눈으로 읽는 힘을 재는 앱, ReadingSpeed</h1>
+        <p class="lead">안과 전문의가 만든 읽기속도 검사 앱입니다. 글자 크기를 바꿔 가며 문장을 읽고, 얼마나 빨리 읽는지 분당 어절 수로 확인합니다. 무료이며 로그인이 필요 없습니다.</p>
+        <div class="btns">
+          <a class="btn p" href="#readingspeed">설치 방법 보기</a>
+          <a class="btn o js-app" href="#">바로 실행</a>
+        </div>
+        <p class="note" style="margin-top:14px">iPad용으로 만들었고, 갤럭시 탭 같은 안드로이드 태블릿에서도 쓸 수 있습니다. PC 버전은 준비 중입니다.</p>
+      </div>
+      <div class="logobig" role="img" aria-label="NemoNoon 로고: 네모 틀 안의 눈과 난시표"><svg viewBox="0 0 354 272"><use href="#logo" width="354" height="272"/></svg></div>
+    </div>
+  </div>
+
+  <div class="band purple">
+    <div class="wrap split">
+      <div>
+        <h2>세 단계면 설치가 끝납니다</h2>
+        <p>ReadingSpeed는 앱스토어 없이 브라우저에서 바로 설치하는 웹앱입니다. 한 번 설치하면 인터넷 없이도 실행됩니다.</p>
+        <div class="steps3">
+          <div><b>앱 열기</b> · iPad Safari에서 앱 주소에 접속</div>
+          <div><b>홈 화면에 추가</b> · 공유 버튼에서 홈 화면에 추가</div>
+          <div><b>아이콘으로 실행</b> · 전체 화면 앱으로 검사 시작</div>
+        </div>
+        <div class="btns"><a class="btn g" href="#readingspeed">기기별 설치 안내</a></div>
+      </div>
+      <div class="ipad"><svg viewBox="0 0 560 410" role="img" aria-label="iPad에서 실행 중인 ReadingSpeed 검사 화면">
+<rect x="14" y="22" width="532" height="376" rx="30" fill="#000" opacity=".18"/>
+<rect x="8" y="8" width="532" height="376" rx="30" fill="#2a2433"/>
+<rect x="10" y="10" width="528" height="372" rx="28" fill="none" stroke="#6b6278" stroke-width="2"/>
+<rect x="32" y="32" width="484" height="328" rx="10" fill="#ffffff"/>
+<circle cx="20" cy="196" r="4" fill="#4a4256"/>
+<g font-family="Noto Sans KR,sans-serif" fill="#111" text-anchor="middle">
+<text x="274" y="182" font-size="27" font-weight="500">아침에 창문을 열면 시원한</text>
+<text x="274" y="222" font-size="27" font-weight="500">바람이 방 안으로 들어온다</text>
+</g>
+<g stroke="#9a8f80" stroke-width="3" stroke-linecap="round"><path d="M482 50 L498 66 M498 50 L482 66"/></g>
+<circle cx="490" cy="330" r="17" fill="#e8dfd2" stroke="#b8a890"/>
+<path d="M484 330 H497 M492 324 L498 330 L492 336" fill="none" stroke="#5a4636" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Noto Sans KR,sans-serif" font-size="13" fill="#8a8094"><text x="48" y="58">40 cm · 1.0M</text><text x="48" y="340">문장 3 / 22</text></g>
+<g class="finger"><circle cx="380" cy="290" r="15" fill="#5b1f80" opacity=".22"/><circle cx="380" cy="290" r="7" fill="#5b1f80" opacity=".55"/></g>
+</svg></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>네모눈이 만드는 것</h2>
+      <div class="grid4">
+        <div class="card"><span class="tag live">무료 배포</span><h3>ReadingSpeed</h3><p>글자 크기별 읽기속도를 재는 검사 앱. 한국어와 영어 문장을 지원합니다.</p><a class="more" href="#readingspeed">소개와 설치 →</a></div>
+        <div class="card"><span class="tag live">무료 배포</span><h3>Color Vision Test</h3><p>원 세 개 중 색이 다른 하나를 찾는 색각검사 앱. 적색·녹색·청색 계열을 따로 확인합니다.</p><a class="more" href="#colorvision">소개와 설치 →</a></div>
+        <div class="card"><span class="tag">개발 중</span><h3>근거리 시력표</h3><p>검사 거리에 맞춘 실제 크기 글자로 근거리 시력을 확인하는 기능. ReadingSpeed에 추가될 예정입니다.</p></div>
+        <div class="card"><span class="tag">준비 중</span><h3>PC용 화면 보정</h3><p>모니터 크기를 한 번 보정해 Windows·Mac PC에서도 정확한 글자 크기로 검사할 수 있게 합니다.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band pale">
+    <div class="wrap split">
+      <div><h2>주식회사 네모눈</h2><p>네모난 틀 안의 눈. 안과 진료실의 경험을 누구나 쓸 수 있는 소프트웨어로 옮기는 회사입니다.</p></div>
+      <div class="btns" style="margin-top:0"><a class="btn p" href="#about">회사 소개</a><a class="btn o" href="#donate">후원하기</a></div>
+    </div>
+  </div>
+</div>
+<div class="en" lang="en">
+  <div class="band hero">
+    <div class="wrap">
+      <div>
+        <h1>ReadingSpeed: measure how fast you read</h1>
+        <p class="lead">A reading speed test made by an ophthalmologist. Read short sentences at different print sizes and see your speed in words per minute. Free, with no sign-up.</p>
+        <div class="btns">
+          <a class="btn p" href="#readingspeed">How to install</a>
+          <a class="btn o js-app" href="#">Open the app</a>
+        </div>
+        <p class="note" style="margin-top:14px">Built for iPad, and also works on Android tablets such as the Galaxy Tab. A PC version is in preparation.</p>
+      </div>
+      <div class="logobig" role="img" aria-label="NemoNoon logo: an eye and an astigmatism dial inside a square"><svg viewBox="0 0 354 272"><use href="#logo" width="354" height="272"/></svg></div>
+    </div>
+  </div>
+
+  <div class="band purple">
+    <div class="wrap split">
+      <div>
+        <h2>Installed in three steps</h2>
+        <p>ReadingSpeed is a web app you install straight from the browser, with no app store. Once installed, it runs without an internet connection.</p>
+        <div class="steps3">
+          <div><b>Open</b> · Go to the app address in Safari on your iPad</div>
+          <div><b>Add to Home Screen</b> · From the Share button</div>
+          <div><b>Launch</b> · Tap the icon to start a full-screen test</div>
+        </div>
+        <div class="btns"><a class="btn g" href="#readingspeed">Install guide by device</a></div>
+      </div>
+      <div class="ipad"><svg viewBox="0 0 560 410" role="img" aria-label="ReadingSpeed test screen on an iPad">
+<rect x="14" y="22" width="532" height="376" rx="30" fill="#000" opacity=".18"/>
+<rect x="8" y="8" width="532" height="376" rx="30" fill="#2a2433"/>
+<rect x="10" y="10" width="528" height="372" rx="28" fill="none" stroke="#6b6278" stroke-width="2"/>
+<rect x="32" y="32" width="484" height="328" rx="10" fill="#ffffff"/>
+<circle cx="20" cy="196" r="4" fill="#4a4256"/>
+<g font-family="Noto Sans KR,sans-serif" fill="#111" text-anchor="middle">
+<text x="274" y="182" font-size="27" font-weight="500">When I open the window,</text>
+<text x="274" y="222" font-size="27" font-weight="500">a cool breeze fills the room</text>
+</g>
+<g stroke="#9a8f80" stroke-width="3" stroke-linecap="round"><path d="M482 50 L498 66 M498 50 L482 66"/></g>
+<circle cx="490" cy="330" r="17" fill="#e8dfd2" stroke="#b8a890"/>
+<path d="M484 330 H497 M492 324 L498 330 L492 336" fill="none" stroke="#5a4636" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Noto Sans KR,sans-serif" font-size="13" fill="#8a8094"><text x="48" y="58">40 cm · 1.0M</text><text x="48" y="340">Sentence 3 / 22</text></g>
+<g class="finger"><circle cx="380" cy="290" r="15" fill="#5b1f80" opacity=".22"/><circle cx="380" cy="290" r="7" fill="#5b1f80" opacity=".55"/></g>
+</svg></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>What NemoNoon makes</h2>
+      <div class="grid4">
+        <div class="card"><span class="tag live">Free</span><h3>ReadingSpeed</h3><p>A reading speed test across print sizes, with Korean and English sentences.</p><a class="more" href="#readingspeed">Details and install →</a></div>
+        <div class="card"><span class="tag live">Free</span><h3>Color Vision Test</h3><p>Find the one circle of three that differs in color. Checks red, green and blue color vision separately.</p><a class="more" href="#colorvision">Details and install →</a></div>
+        <div class="card"><span class="tag">In development</span><h3>Near vision chart</h3><p>Checks near visual acuity with letters drawn at true size for the test distance. Coming to ReadingSpeed.</p></div>
+        <div class="card"><span class="tag">Planned</span><h3>Screen calibration for PC</h3><p>A one-time monitor calibration so the test shows exact print sizes on Windows and Mac.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band pale">
+    <div class="wrap split">
+      <div><h2>NemoNoon Inc.</h2><p>An eye inside a square. We turn what we learn in the eye clinic into software anyone can use.</p></div>
+      <div class="btns" style="margin-top:0"><a class="btn p" href="#about">About us</a><a class="btn o" href="#donate">Support us</a></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- READINGSPEED -->
+<section class="view" id="v-readingspeed">
+<div class="ko" lang="ko">
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h1>ReadingSpeed</h1>
+        <p class="lead">글자 크기와 검사 거리를 정해 놓고 짧은 문장을 차례로 읽으면, 크기마다 분당 몇 어절을 읽었는지 기록하는 읽기속도 검사 앱입니다. 혼자서도 검사할 수 있도록 iPad용으로 만들었습니다.</p>
+        <ul class="list">
+          <li>거리 모드: 11단계 글자 크기, 단계마다 2문장, 시력(소수 시력·LogMAR)별 읽기속도 그래프</li>
+          <li>글자 크기 모드: 13단계, 노출 문장 수와 반복 횟수를 정해 평균 속도를 표로</li>
+          <li>검사 거리 33·40·50·60·80cm에 맞춘 실제 글자 크기(mm)로 표시</li>
+          <li>분당 어절 수와 분당 글자 수 전환, 결과 CSV 내보내기</li>
+          <li>한국어·영어 문장, 결과는 기기 안에만 저장, 로그인 없음, 오프라인 사용</li>
+        </ul>
+        <div class="btns"><a class="btn p js-app" href="#">ReadingSpeed 열기</a><a class="btn o" href="#install">설치 방법</a></div>
+      </div>
+      <div class="ipad"><svg viewBox="0 0 560 410" role="img" aria-label="iPad에서 실행 중인 ReadingSpeed 검사 화면">
+<rect x="14" y="22" width="532" height="376" rx="30" fill="#000" opacity=".18"/>
+<rect x="8" y="8" width="532" height="376" rx="30" fill="#2a2433"/>
+<rect x="10" y="10" width="528" height="372" rx="28" fill="none" stroke="#6b6278" stroke-width="2"/>
+<rect x="32" y="32" width="484" height="328" rx="10" fill="#ffffff"/>
+<circle cx="20" cy="196" r="4" fill="#4a4256"/>
+<g font-family="Noto Sans KR,sans-serif" fill="#111" text-anchor="middle">
+<text x="274" y="182" font-size="27" font-weight="500">아침에 창문을 열면 시원한</text>
+<text x="274" y="222" font-size="27" font-weight="500">바람이 방 안으로 들어온다</text>
+</g>
+<g stroke="#9a8f80" stroke-width="3" stroke-linecap="round"><path d="M482 50 L498 66 M498 50 L482 66"/></g>
+<circle cx="490" cy="330" r="17" fill="#e8dfd2" stroke="#b8a890"/>
+<path d="M484 330 H497 M492 324 L498 330 L492 336" fill="none" stroke="#5a4636" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Noto Sans KR,sans-serif" font-size="13" fill="#8a8094"><text x="48" y="58">40 cm · 1.0M</text><text x="48" y="340">문장 3 / 22</text></g>
+<g class="finger"><circle cx="380" cy="290" r="15" fill="#5b1f80" opacity=".22"/><circle cx="380" cy="290" r="7" fill="#5b1f80" opacity=".55"/></g>
+</svg></div>
+    </div>
+  </div>
+
+  <div class="band pale install">
+    <div class="wrap">
+      <h2>기기별 설치 방법</h2>
+      <p>ReadingSpeed는 웹앱(PWA)이라 앱스토어를 거치지 않습니다. 아래 주소를 태블릿의 브라우저로 열고 홈 화면에 추가하면 일반 앱처럼 아이콘이 생깁니다.</p>
+      <div class="urlbox"><div><div class="note">앱 주소</div><code class="js-appurl"></code></div><button class="btn o js-cpurl" type="button">주소 복사</button></div>
+      <div class="tabs" role="tablist" aria-label="기기 선택">
+        <button class="tab" role="tab" data-p="ipad" aria-selected="true">iPad</button>
+        <button class="tab" role="tab" data-p="android" aria-selected="false">갤럭시 탭 · 안드로이드</button>
+        <button class="tab" role="tab" data-p="pc" aria-selected="false">Windows · Mac PC (준비 중)</button>
+      </div>
+      <div class="howto" role="tabpanel" data-p="ipad">
+        <ol>
+          <li><span><b>Safari</b>로 앱 주소를 엽니다. Chrome 등 다른 브라우저에서는 홈 화면 추가가 제한될 수 있습니다.</span></li>
+          <li><span>주소창 옆의 <b>공유 버튼</b>(네모에서 위로 향한 화살표)을 누릅니다.</span></li>
+          <li><span>목록을 내려 <b>홈 화면에 추가</b>를 누르고, 이름을 확인한 뒤 <b>추가</b>를 누릅니다.</span></li>
+          <li><span>홈 화면의 <b>ReadingSpeed 아이콘</b>으로 실행하면 주소창 없는 전체 화면으로 열립니다.</span></li>
+        </ol>
+      </div>
+      <div class="howto" role="tabpanel" data-p="android" hidden>
+        <ol>
+          <li><span><b>Chrome</b>으로 앱 주소를 엽니다. 삼성 인터넷도 비슷한 메뉴가 있습니다. 설치 화면이 바로 뜨면 <b>설치</b>를 누르면 끝입니다.</span></li>
+          <li><span>오른쪽 위 <b>점 세 개 메뉴</b>를 누릅니다.</span></li>
+          <li><span><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누르고 확인합니다.</span></li>
+          <li><span>홈 화면이나 앱 서랍의 <b>ReadingSpeed 아이콘</b>으로 실행합니다.</span></li>
+        </ol>
+      </div>
+      <div class="howto" role="tabpanel" data-p="pc" hidden>
+        <p style="margin-top:0"><b>PC 버전은 준비 중입니다.</b> 모니터는 크기와 해상도가 제각각이라, 화면 크기를 보정하는 기능이 들어가야 정확한 글자 크기로 검사할 수 있습니다.</p>
+        <p class="note">보정 기능이 들어가면 이 자리에 Windows·Mac 설치 방법을 안내하겠습니다. 지금은 iPad나 갤럭시 탭을 이용해 주세요.</p>
+      </div>
+      <p class="note">설치 뒤 화면이 예전 버전으로 보이면 앱을 완전히 닫았다가 다시 열어 주세요. 새 버전은 다음 실행 때 반영됩니다.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap grid2" style="margin-top:0">
+      <div>
+        <h2>검사하는 방법</h2>
+        <ul class="list">
+          <li>설정에서 언어, 검사 거리, 모드를 고릅니다.</li>
+          <li>정한 거리만큼 화면에서 떨어져 앉습니다.</li>
+          <li>문장을 끝까지 읽으면 화면을 <b>왼쪽으로 밀거나</b> 오른쪽 아래 화살표를 눌러 다음 문장으로 넘어갑니다.</li>
+          <li>그만하려면 오른쪽 위 <b>X</b>를 누릅니다.</li>
+          <li>결과 화면에서 그래프나 표를 보고 CSV로 저장합니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>사용 환경</h2>
+        <div class="scroll"><table>
+          <thead><tr><th>항목</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>권장 기기</td><td>iPad (9세대 기준으로 글자 크기 보정)</td></tr>
+            <tr><td>그 밖의 기기</td><td>갤럭시 탭 등 안드로이드 태블릿 사용 가능, PC는 준비 중</td></tr>
+            <tr><td>브라우저</td><td>iPad는 Safari, 안드로이드는 Chrome</td></tr>
+            <tr><td>저장</td><td>결과는 기기 안에만 저장, 서버 전송 없음</td></tr>
+            <tr><td>비용</td><td>무료</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">검사 결과는 참고용입니다. 시력 저하나 읽기 불편이 있으면 안과 진료를 받으세요.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="en" lang="en">
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h1>ReadingSpeed</h1>
+        <p class="lead">Set the print size and viewing distance, then read short sentences one after another. ReadingSpeed records how many words per minute you read at each size. It was built for iPad so people can test themselves.</p>
+        <ul class="list">
+          <li>Distance mode: 11 print sizes, 2 sentences each, with a graph of reading speed by acuity (decimal or LogMAR)</li>
+          <li>Font size mode: 13 levels, with your choice of sentences per screen and repeats, shown as a table of average speed</li>
+          <li>True physical print size (mm) for viewing distances of 33, 40, 50, 60 and 80 cm</li>
+          <li>Words per minute or letters per minute, with CSV export</li>
+          <li>Korean and English sentences; results stay on the device; no account; works offline</li>
+        </ul>
+        <div class="btns"><a class="btn p js-app" href="#">Open ReadingSpeed</a><a class="btn o" href="#install">How to install</a></div>
+      </div>
+      <div class="ipad"><svg viewBox="0 0 560 410" role="img" aria-label="ReadingSpeed test screen on an iPad">
+<rect x="14" y="22" width="532" height="376" rx="30" fill="#000" opacity=".18"/>
+<rect x="8" y="8" width="532" height="376" rx="30" fill="#2a2433"/>
+<rect x="10" y="10" width="528" height="372" rx="28" fill="none" stroke="#6b6278" stroke-width="2"/>
+<rect x="32" y="32" width="484" height="328" rx="10" fill="#ffffff"/>
+<circle cx="20" cy="196" r="4" fill="#4a4256"/>
+<g font-family="Noto Sans KR,sans-serif" fill="#111" text-anchor="middle">
+<text x="274" y="182" font-size="27" font-weight="500">When I open the window,</text>
+<text x="274" y="222" font-size="27" font-weight="500">a cool breeze fills the room</text>
+</g>
+<g stroke="#9a8f80" stroke-width="3" stroke-linecap="round"><path d="M482 50 L498 66 M498 50 L482 66"/></g>
+<circle cx="490" cy="330" r="17" fill="#e8dfd2" stroke="#b8a890"/>
+<path d="M484 330 H497 M492 324 L498 330 L492 336" fill="none" stroke="#5a4636" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Noto Sans KR,sans-serif" font-size="13" fill="#8a8094"><text x="48" y="58">40 cm · 1.0M</text><text x="48" y="340">Sentence 3 / 22</text></g>
+<g class="finger"><circle cx="380" cy="290" r="15" fill="#5b1f80" opacity=".22"/><circle cx="380" cy="290" r="7" fill="#5b1f80" opacity=".55"/></g>
+</svg></div>
+    </div>
+  </div>
+
+  <div class="band pale install">
+    <div class="wrap">
+      <h2>Install on your device</h2>
+      <p>ReadingSpeed is a web app (PWA), so it does not go through an app store. Open the address below in your tablet's browser and add it to the Home Screen; it gets an icon like any other app.</p>
+      <div class="urlbox"><div><div class="note">App address</div><code class="js-appurl"></code></div><button class="btn o js-cpurl" type="button">Copy address</button></div>
+      <div class="tabs" role="tablist" aria-label="Choose a device">
+        <button class="tab" role="tab" data-p="ipad" aria-selected="true">iPad</button>
+        <button class="tab" role="tab" data-p="android" aria-selected="false">Galaxy Tab · Android</button>
+        <button class="tab" role="tab" data-p="pc" aria-selected="false">Windows · Mac PC (coming)</button>
+      </div>
+      <div class="howto" role="tabpanel" data-p="ipad">
+        <ol>
+          <li><span>Open the app address in <b>Safari</b>. Other browsers such as Chrome may not offer Add to Home Screen.</span></li>
+          <li><span>Tap the <b>Share button</b> (a square with an arrow pointing up) next to the address bar.</span></li>
+          <li><span>Scroll down, tap <b>Add to Home Screen</b>, check the name, then tap <b>Add</b>.</span></li>
+          <li><span>Launch from the <b>ReadingSpeed icon</b> on your Home Screen; it opens full screen without the address bar.</span></li>
+        </ol>
+      </div>
+      <div class="howto" role="tabpanel" data-p="android" hidden>
+        <ol>
+          <li><span>Open the app address in <b>Chrome</b>. Samsung Internet has a similar menu. If an install prompt appears, just tap <b>Install</b>.</span></li>
+          <li><span>Tap the <b>three-dot menu</b> at the top right.</span></li>
+          <li><span>Tap <b>Install app</b> or <b>Add to Home screen</b> and confirm.</span></li>
+          <li><span>Launch from the <b>ReadingSpeed icon</b> on your home screen or app drawer.</span></li>
+        </ol>
+      </div>
+      <div class="howto" role="tabpanel" data-p="pc" hidden>
+        <p style="margin-top:0"><b>The PC version is in preparation.</b> Monitors vary in size and resolution, so a screen calibration step is needed before the test can show exact print sizes.</p>
+        <p class="note">Once calibration is ready, Windows and Mac instructions will appear here. For now, please use an iPad or a Galaxy Tab.</p>
+      </div>
+      <p class="note">If the app still shows an older version after an update, close it completely and open it again. Updates apply on the next launch.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap grid2" style="margin-top:0">
+      <div>
+        <h2>How to take the test</h2>
+        <ul class="list">
+          <li>In Settings, choose the language, viewing distance and mode.</li>
+          <li>Sit at the chosen distance from the screen.</li>
+          <li>When you finish a sentence, <b>swipe left</b> or tap the arrow at the bottom right to go to the next one.</li>
+          <li>To stop, tap the <b>X</b> at the top right.</li>
+          <li>Review the graph or table on the results screen and save it as CSV.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Requirements</h2>
+        <div class="scroll"><table>
+          <thead><tr><th>Item</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td>Recommended</td><td>iPad (print size calibrated on the 9th generation)</td></tr>
+            <tr><td>Other devices</td><td>Android tablets such as the Galaxy Tab; PC in preparation</td></tr>
+            <tr><td>Browser</td><td>Safari on iPad, Chrome on Android</td></tr>
+            <tr><td>Data</td><td>Results are stored only on the device and never sent to a server</td></tr>
+            <tr><td>Price</td><td>Free</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Results are for reference only. If your vision is declining or reading is uncomfortable, please see an eye doctor.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- COLORVISION -->
+<section class="view" id="v-colorvision">
+<div class="ko" lang="ko">
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h1>Color Vision Test</h1>
+        <p class="lead">화면에 원 세 개가 나오면 색이 다른 하나를 누르는 색각검사 앱입니다. 적색(Protan)·녹색(Deutan)·청색(Tritan) 계열을 따로 검사해 각각 100점 만점의 점수로 보여 줍니다.</p>
+        <ul class="list">
+          <li>세 원은 밝기가 같고 색상만 다르게 만들어, 명암이 아니라 색으로만 구별하도록 했습니다.</li>
+          <li>색은 색각이상에서 혼동되는 색 방향(CIE 혼동선)을 따라 고르고, 차이의 크기로 난이도를 나눴습니다.</li>
+          <li>계열마다 쉬움·보통·어려움 단계를 거치고, 반복 횟수는 설정에서 바꿀 수 있습니다.</li>
+          <li>모르면 Pass를 누릅니다. 결과는 계열별 점수로 표시됩니다.</li>
+          <li>iPad, iPhone, 안드로이드 태블릿과 휴대폰에서 사용, 로그인 없음, 오프라인 사용</li>
+        </ul>
+        <div class="btns"><a class="btn p js-cvt" href="#">Color Vision Test 열기</a><a class="btn o" href="#cvt-install">설치 방법</a></div>
+      </div>
+      <div class="cvt"><svg viewBox="0 0 560 410" role="img" aria-label="색 하나가 다른 원 세 개가 보이는 색각검사 화면">
+<rect x="14" y="22" width="532" height="376" rx="30" fill="#000" opacity=".18"/>
+<rect x="8" y="8" width="532" height="376" rx="30" fill="#2a2433"/>
+<rect x="10" y="10" width="528" height="372" rx="28" fill="none" stroke="#6b6278" stroke-width="2"/>
+<rect x="32" y="32" width="484" height="328" rx="10" fill="#2b2b2b"/>
+<circle cx="20" cy="196" r="4" fill="#4a4256"/>
+<g font-family="Noto Sans KR,sans-serif" font-size="14" fill="#b8b8b8"><text x="50" y="60">Protan · Medium · 2 / 3</text></g>
+<g stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"><path d="M482 50 L498 66 M498 50 L482 66"/></g>
+<circle cx="150" cy="190" r="54" fill="#a9876f"/>
+<circle cx="274" cy="190" r="54" fill="#b98168"/>
+<circle cx="398" cy="190" r="54" fill="#a9876f"/>
+<rect x="234" y="296" width="80" height="38" rx="19" fill="none" stroke="#8a8a8a" stroke-width="2"/>
+<text x="274" y="321" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="16" fill="#d0d0d0">Pass</text>
+<g class="finger"><circle cx="300" cy="226" r="15" fill="#fff" opacity=".22"/><circle cx="300" cy="226" r="7" fill="#fff" opacity=".5"/></g>
+</svg></div>
+    </div>
+  </div>
+  <div class="band pale install" id="cvt-install">
+    <div class="wrap">
+      <h2>설치 방법</h2>
+      <p>ReadingSpeed와 같은 웹앱 방식입니다. 아래 주소를 열고 홈 화면에 추가하세요.</p>
+      <div class="urlbox"><div><div class="note">앱 주소</div><code class="js-cvturl"></code></div><button class="btn o js-cpcvt" type="button">주소 복사</button></div>
+      <div class="tabs" role="tablist" aria-label="기기 선택">
+        <button class="tab" role="tab" data-p="ipad" aria-selected="true">iPad · iPhone</button>
+        <button class="tab" role="tab" data-p="android" aria-selected="false">갤럭시 · 안드로이드</button>
+      </div>
+      <div class="howto" role="tabpanel" data-p="ipad">
+        <ol>
+          <li><span><b>Safari</b>로 앱 주소를 엽니다.</span></li>
+          <li><span><b>공유 버튼</b>을 누르고 <b>홈 화면에 추가</b>를 누릅니다.</span></li>
+          <li><span>홈 화면의 <b>Color Vision Test 아이콘</b>으로 실행합니다.</span></li>
+        </ol>
+      </div>
+      <div class="howto" role="tabpanel" data-p="android" hidden>
+        <ol>
+          <li><span><b>Chrome</b>으로 앱 주소를 엽니다.</span></li>
+          <li><span>오른쪽 위 <b>점 세 개 메뉴</b>에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누릅니다.</span></li>
+          <li><span>홈 화면의 <b>Color Vision Test 아이콘</b>으로 실행합니다.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap grid2" style="margin-top:0">
+      <div>
+        <h2>검사하는 방법</h2>
+        <ul class="list">
+          <li>화면 밝기를 충분히 올리고, 야간 모드·블루라이트 필터·색 보정 기능은 끕니다.</li>
+          <li>원 세 개 중 색이 다른 하나를 누릅니다. 잘 모르겠으면 <b>Pass</b>를 누릅니다.</li>
+          <li>그만하려면 오른쪽 위 <b>X</b>를 누릅니다.</li>
+          <li>끝나면 Protan·Deutan·Tritan 점수가 각각 빨강·초록·파랑으로 표시됩니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>점수 계산</h2>
+        <div class="scroll"><table class="score">
+          <thead><tr><th>단계</th><th>틀리거나 Pass할 때</th></tr></thead>
+          <tbody>
+            <tr><td>쉬움</td><td>−12점</td></tr>
+            <tr><td>보통</td><td>−7점</td></tr>
+            <tr><td>어려움</td><td>−3점</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">계열마다 100점에서 시작하며 0점 아래로는 내려가지 않습니다. 어려움 단계는 색각이 정상이어도 헷갈릴 수 있습니다.</p>
+        <p class="note">화면마다 색 표현이 달라 결과는 참고용입니다. 정확한 진단은 안과에서 색각검사를 받으세요.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="en" lang="en">
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h1>Color Vision Test</h1>
+        <p class="lead">Three circles appear on the screen; tap the one whose color is different. Red (Protan), green (Deutan) and blue (Tritan) color vision are tested separately, each scored out of 100.</p>
+        <ul class="list">
+          <li>The three circles have the same brightness and differ only in hue, so they can be told apart by color alone, not by light and dark.</li>
+          <li>Colors are chosen along the directions that people with color vision deficiency confuse (CIE confusion lines), and the size of the difference sets the difficulty.</li>
+          <li>Each type runs through easy, medium and hard levels; the number of repeats can be changed in Settings.</li>
+          <li>Tap Pass if you are not sure. Results are shown as a score for each type.</li>
+          <li>Works on iPad, iPhone, and Android tablets and phones; no account; works offline</li>
+        </ul>
+        <div class="btns"><a class="btn p js-cvt" href="#">Open Color Vision Test</a><a class="btn o" href="#cvt-install">How to install</a></div>
+      </div>
+      <div class="cvt"><svg viewBox="0 0 560 410" role="img" aria-label="Color vision test screen with three circles, one of a different color">
+<rect x="14" y="22" width="532" height="376" rx="30" fill="#000" opacity=".18"/>
+<rect x="8" y="8" width="532" height="376" rx="30" fill="#2a2433"/>
+<rect x="10" y="10" width="528" height="372" rx="28" fill="none" stroke="#6b6278" stroke-width="2"/>
+<rect x="32" y="32" width="484" height="328" rx="10" fill="#2b2b2b"/>
+<circle cx="20" cy="196" r="4" fill="#4a4256"/>
+<g font-family="Noto Sans KR,sans-serif" font-size="14" fill="#b8b8b8"><text x="50" y="60">Protan · Medium · 2 / 3</text></g>
+<g stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"><path d="M482 50 L498 66 M498 50 L482 66"/></g>
+<circle cx="150" cy="190" r="54" fill="#a9876f"/>
+<circle cx="274" cy="190" r="54" fill="#b98168"/>
+<circle cx="398" cy="190" r="54" fill="#a9876f"/>
+<rect x="234" y="296" width="80" height="38" rx="19" fill="none" stroke="#8a8a8a" stroke-width="2"/>
+<text x="274" y="321" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="16" fill="#d0d0d0">Pass</text>
+<g class="finger"><circle cx="300" cy="226" r="15" fill="#fff" opacity=".22"/><circle cx="300" cy="226" r="7" fill="#fff" opacity=".5"/></g>
+</svg></div>
+    </div>
+  </div>
+  <div class="band pale install">
+    <div class="wrap">
+      <h2>How to install</h2>
+      <p>It is a web app, like ReadingSpeed. Open the address below and add it to your Home Screen.</p>
+      <div class="urlbox"><div><div class="note">App address</div><code class="js-cvturl"></code></div><button class="btn o js-cpcvt" type="button">Copy address</button></div>
+      <div class="tabs" role="tablist" aria-label="Choose a device">
+        <button class="tab" role="tab" data-p="ipad" aria-selected="true">iPad · iPhone</button>
+        <button class="tab" role="tab" data-p="android" aria-selected="false">Galaxy · Android</button>
+      </div>
+      <div class="howto" role="tabpanel" data-p="ipad">
+        <ol>
+          <li><span>Open the app address in <b>Safari</b>.</span></li>
+          <li><span>Tap the <b>Share button</b>, then <b>Add to Home Screen</b>.</span></li>
+          <li><span>Launch from the <b>Color Vision Test icon</b> on your Home Screen.</span></li>
+        </ol>
+      </div>
+      <div class="howto" role="tabpanel" data-p="android" hidden>
+        <ol>
+          <li><span>Open the app address in <b>Chrome</b>.</span></li>
+          <li><span>From the <b>three-dot menu</b>, tap <b>Install app</b> or <b>Add to Home screen</b>.</span></li>
+          <li><span>Launch from the <b>Color Vision Test icon</b> on your home screen.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap grid2" style="margin-top:0">
+      <div>
+        <h2>How to take the test</h2>
+        <ul class="list">
+          <li>Turn the screen brightness up and switch off night mode, blue-light filters and color adjustment features.</li>
+          <li>Tap the circle whose color differs from the other two. If you are not sure, tap <b>Pass</b>.</li>
+          <li>To stop, tap the <b>X</b> at the top right.</li>
+          <li>At the end, Protan, Deutan and Tritan scores appear in red, green and blue.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Scoring</h2>
+        <div class="scroll"><table class="score">
+          <thead><tr><th>Level</th><th>Wrong answer or Pass</th></tr></thead>
+          <tbody>
+            <tr><td>Easy</td><td>−12</td></tr>
+            <tr><td>Medium</td><td>−7</td></tr>
+            <tr><td>Hard</td><td>−3</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Each type starts at 100 and never drops below 0. The hard level can be tricky even with normal color vision.</p>
+        <p class="note">Screens reproduce color differently, so results are for reference only. For a diagnosis, have your color vision tested by an eye doctor.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+<div class="ko" lang="ko">
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h1>주식회사 네모눈 NemoNoon</h1>
+        <p class="lead">네모눈은 안과 전문의가 세운 작은 소프트웨어 회사입니다. 진료실에서 쓰던 눈 검사와 읽기 평가를 누구나 쓸 수 있는 앱으로 만들고, 게임도 개발하고 있습니다.</p>
+        <p>이름은 네모(square)와 눈(eye)을 합친 말입니다. 로고의 네모 틀은 화면을, 그 안의 눈은 보는 사람을, 가운데 금색 부채꼴은 안과에서 난시를 검사할 때 쓰는 난시표를 뜻합니다.</p>
+      </div>
+      <div class="logobig" role="img" aria-label="NemoNoon 로고"><svg viewBox="0 0 354 272"><use href="#logo" width="354" height="272"/></svg></div>
+    </div>
+  </div>
+  <div class="band pale">
+    <div class="wrap">
+      <h2>하는 일</h2>
+      <div class="mean">
+        <div><h3>눈 검사 소프트웨어</h3><p>ReadingSpeed, Color Vision Test 같은 검사·평가 앱을 무료로 배포합니다. 시선 추적을 이용한 독해 훈련 프로그램도 연구하고 있습니다.</p></div>
+        <div><h3>게임</h3><p>우리 역사와 신화를 바탕으로 한 모바일·PC 게임을 Unity로 만들고 있습니다. 스토어에 출시한 뒤 이곳에서 소개하겠습니다.</p></div>
+        <div><h3>책과 교육</h3><p>안과 광학을 예제로 풀어 쓴 『예제로 이해하는 안과광학』(2017)을 펴냈고, 안과 의사를 위한 광학 책을 함께 쓰고 있습니다.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap grid2" style="margin-top:0">
+      <div class="box">
+        <h3>대표</h3>
+        <p style="margin-bottom:0"><b>김재형</b> · 안과 전문의, 의학박사</p>
+        <p class="note">각막 전문의. 대학병원 안과 교수로 일했고, 지금은 진료와 개발을 함께 하고 있습니다.</p>
+      </div>
+      <div class="box">
+        <h3>연락처</h3>
+        <table><tbody>
+          <tr><td>이메일</td><td>squareeye@naver.com</td></tr>
+          <tr><td>GitHub</td><td><a href="https://github.com/Phaaco">github.com/Phaaco</a></td></tr>
+          <tr><td>사업자등록번호</td><td>407-87-00764</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="en" lang="en">
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h1>NemoNoon Inc. (주식회사 네모눈)</h1>
+        <p class="lead">NemoNoon is a small software company founded by an ophthalmologist. We turn eye tests and reading assessments from the clinic into apps anyone can use, and we also develop games.</p>
+        <p>The name joins two Korean words: nemo (square) and noon (eye). In the logo, the square stands for the screen, the eye for the person looking at it, and the gold fan in the middle is the astigmatism dial eye doctors use to check for astigmatism.</p>
+      </div>
+      <div class="logobig" role="img" aria-label="NemoNoon logo"><svg viewBox="0 0 354 272"><use href="#logo" width="354" height="272"/></svg></div>
+    </div>
+  </div>
+  <div class="band pale">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <div class="mean">
+        <div><h3>Eye-testing software</h3><p>We release test and assessment apps such as ReadingSpeed and Color Vision Test for free, and we are researching a reading training program that uses eye tracking.</p></div>
+        <div><h3>Games</h3><p>We are building mobile and PC games in Unity, drawn from Korean history and mythology. They will appear here once they are out on the app stores.</p></div>
+        <div><h3>Books and teaching</h3><p>Our founder wrote a worked-example guide to ophthalmic optics (2017, in Korean) and is co-writing an optics book for ophthalmologists.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap grid2" style="margin-top:0">
+      <div class="box">
+        <h3>Founder</h3>
+        <p style="margin-bottom:0"><b>Jae-hyung Kim, MD PhD</b> · Ophthalmologist</p>
+        <p class="note">Cornea specialist. Formerly a professor of ophthalmology at a university hospital; now combines clinical work with software development.</p>
+      </div>
+      <div class="box">
+        <h3>Contact</h3>
+        <table><tbody>
+          <tr><td>Email</td><td>squareeye@naver.com</td></tr>
+          <tr><td>GitHub</td><td><a href="https://github.com/Phaaco">github.com/Phaaco</a></td></tr>
+          <tr><td>Business reg. no.</td><td>407-87-00764 (Korea)</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- DONATE -->
+<section class="view" id="v-donate">
+<div class="ko" lang="ko">
+  <div class="band">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h1>네모눈 후원하기</h1>
+        <p class="lead">ReadingSpeed는 광고 없이 무료로 배포됩니다. 후원금은 다음 일에 씁니다.</p>
+        <ul class="list">
+          <li>앱 호스팅과 도메인 비용</li>
+          <li>근거리 시력표 등 새 검사 기능</li>
+          <li>PC용 화면 보정 기능 개발</li>
+          <li>한국어·영어 검사 문장 세트 보강</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>계좌 이체</h3>
+        <div class="acct"><div><div class="note">신한은행 · 예금주 주식회사 네모눈</div><code class="js-acno">100-036-393388</code></div><button class="btn o js-cpacct" type="button">계좌번호 복사</button></div>
+        <h3 style="margin-top:22px">영수증 안내</h3>
+        <p style="margin-bottom:4px">후원금에 대한 영수증을 발행해 드립니다. 입금자명과 필요한 영수증 종류를 이메일(squareeye@naver.com)로 알려 주세요.</p>
+        <p class="note"><b>기부금 영수증은 아닙니다.</b> 주식회사 네모눈은 영리 법인이라 후원금은 연말정산 등의 기부금 세액공제 대상이 아닙니다.</p>
+        <p class="note">사업자등록번호 407-87-00764</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="en" lang="en">
+  <div class="band">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h1>Support NemoNoon</h1>
+        <p class="lead">ReadingSpeed is free and has no ads. Your support pays for:</p>
+        <ul class="list">
+          <li>App hosting and domain costs</li>
+          <li>New tests such as the near vision chart</li>
+          <li>Screen calibration for PC</li>
+          <li>More Korean and English test sentences</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Bank transfer (Korea)</h3>
+        <div class="acct"><div><div class="note">Shinhan Bank · Account holder NemoNoon Inc. (주식회사 네모눈)</div><code class="js-acno">100-036-393388</code></div><button class="btn o js-cpacct" type="button">Copy account no.</button></div>
+        <p class="note">Supporting from outside Korea? Please email squareeye@naver.com and we will send international transfer details.</p>
+        <h3 style="margin-top:22px">Receipts</h3>
+        <p style="margin-bottom:4px">We can issue a receipt for your support. Email squareeye@naver.com with the sender name and the type of receipt you need.</p>
+        <p class="note"><b>This is not a charitable donation receipt.</b> NemoNoon Inc. is a for-profit company, so support payments are not tax-deductible as donations.</p>
+        <p class="note">Business registration no. 407-87-00764 (Korea)</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><a class="brand" href="#home" aria-label="NemoNoon"><svg viewBox="0 0 354 272"><use href="#logo" width="354" height="272"/></svg></a><p style="margin-top:12px"><span class="ko">주식회사 네모눈</span><span class="en">NemoNoon Inc.</span><br><span class="ko">사업자등록번호</span><span class="en">Business reg. no.</span> 407-87-00764<br>squareeye@naver.com</p></div>
+    <div><h3><span class="ko">앱</span><span class="en">App</span></h3><a href="#readingspeed">ReadingSpeed</a><a href="#colorvision">Color Vision Test</a><a href="#install"><span class="ko">설치 방법</span><span class="en">How to install</span></a></div>
+    <div><h3><span class="ko">네모눈</span><span class="en">NemoNoon</span></h3><a href="#about"><span class="ko">회사 소개</span><span class="en">About</span></a><a href="#donate"><span class="ko">후원</span><span class="en">Support</span></a></div>
+    <div><h3><span class="ko">연락</span><span class="en">Contact</span></h3><a href="https://github.com/Phaaco">GitHub</a><span>squareeye@naver.com</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  // ===== 실제 주소는 여기만 바꾸면 됩니다 (현재 값은 예시) =====
+  const LINKS = {
+    app: "https://readingspeed.netlify.app",            // ReadingSpeed
+    cvt: "https://delicate-pony-21a0a3.netlify.app"     // Color Vision Test
+  };
+  const $ = id => document.getElementById(id);
+  const all = sel => [...document.querySelectorAll(sel)];
+  const root = document.documentElement;
+  const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),1800); };
+  const en = () => root.dataset.lang === "en";
+  const copy = async (txt, ko, e) => { try{ await navigator.clipboard.writeText(txt); toast(en()?e:ko); }catch(_){ toast(en()?"Copy was blocked. Please select and copy it yourself.":"복사가 막혀 있습니다. 직접 선택해 복사해 주세요"); } };
+
+  // 언어
+  let lang = null;
+  try { lang = localStorage.getItem("nn-lang"); } catch(_) {}
+  if (!lang) lang = (navigator.language || "ko").toLowerCase().startsWith("ko") ? "ko" : "en";
+  const setLang = l => { root.dataset.lang = l; root.lang = l; try { localStorage.setItem("nn-lang", l); } catch(_) {} };
+  setLang(lang);
+  $("lang").addEventListener("click", () => setLang(en() ? "ko" : "en"));
+
+  // 라우팅 (#install은 ReadingSpeed 화면 안의 위치)
+  const views = ["home","readingspeed","colorvision","about","donate"];
+  const show = () => {
+    const h = location.hash.slice(1);
+    const v = h==="install" ? "readingspeed" : h==="cvt-install" ? "colorvision" : (views.includes(h) ? h : "home");
+    views.forEach(n => $("v-"+n).classList.toggle("on", n===v));
+    all(".nav a").forEach(a => { if(a.dataset.v===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+    const sec = h==="install" ? "#v-readingspeed" : h==="cvt-install" ? "#v-colorvision" : null;
+    if(sec){ const box = all(sec+" .install").find(x => x.offsetParent); if(box) box.scrollIntoView(); } else window.scrollTo(0,0);
+  };
+  window.addEventListener("hashchange", show); show();
+
+  // 앱 링크
+  all(".js-app").forEach(a => a.href = LINKS.app);
+  all(".js-appurl").forEach(c => c.textContent = LINKS.app.replace(/^https:\/\//,""));
+  all(".js-cpurl").forEach(b => b.addEventListener("click", () => copy(LINKS.app, "앱 주소를 복사했습니다", "App address copied")));
+  all(".js-cvt").forEach(a => a.href = LINKS.cvt);
+  all(".js-cvturl").forEach(c => c.textContent = LINKS.cvt.replace(/^https:\/\//,""));
+  all(".js-cpcvt").forEach(b => b.addEventListener("click", () => copy(LINKS.cvt, "앱 주소를 복사했습니다", "App address copied")));
+
+  // 설치 탭 (언어별 묶음마다 따로 동작)
+  all(".install").forEach(box => {
+    const tabs = [...box.querySelectorAll(".tab")], panels = [...box.querySelectorAll(".howto")];
+    const pick = p => { tabs.forEach(x => x.setAttribute("aria-selected", x.dataset.p===p)); panels.forEach(x => x.hidden = x.dataset.p!==p); };
+    tabs.forEach(x => x.addEventListener("click", () => pick(x.dataset.p)));
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) pick("android");
+  });
+
+  // 후원
+  all(".js-cpacct").forEach(b => b.addEventListener("click", () => copy("100-036-393388", "계좌번호를 복사했습니다", "Account number copied")));
+}
+</script>
+</body>
+</html>
