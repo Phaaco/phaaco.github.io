@@ -59,7 +59,7 @@ p{margin:.6em 0;max-width:66ch}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
 @media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}}
-.cvt svg{width:100%;height:auto;display:block}
+.cvt svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
 .score td:last-child,.score th:last-child{text-align:right}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
@@ -210,9 +210,9 @@ footer .brand{display:inline-flex;margin:0}
       <h2>네모눈이 만드는 것</h2>
       <div class="grid4">
         <div class="card"><span class="tag live">무료 배포</span><h3>ReadingSpeed</h3><p>글자 크기별 읽기속도를 재는 검사 앱. 한국어와 영어 문장을 지원합니다.</p><a class="more" href="#readingspeed">소개와 설치 →</a></div>
-        <div class="card"><span class="tag live">무료 배포</span><h3>Color Vision Test</h3><p>원 세 개 중 색이 다른 하나를 찾는 색각검사 앱. 적색·녹색·청색 계열을 따로 확인합니다.</p><a class="more" href="#colorvision">소개와 설치 →</a></div>
-        <div class="card"><span class="tag">개발 중</span><h3>근거리 시력표</h3><p>검사 거리에 맞춘 실제 크기 글자로 근거리 시력을 확인하는 기능. ReadingSpeed에 추가될 예정입니다.</p></div>
-        <div class="card"><span class="tag">준비 중</span><h3>PC용 화면 보정</h3><p>모니터 크기를 한 번 보정해 Windows·Mac PC에서도 정확한 글자 크기로 검사할 수 있게 합니다.</p></div>
+        <div class="card"><span class="tag live">무료 배포</span><h3>Color Vision Test</h3><p>원 네 개 중 색이 다른 하나를 찾는 색각검사 앱. 적색·녹색·청색 계열을 따로 확인합니다.</p><a class="more" href="#colorvision">소개와 설치 →</a></div>
+        <div class="card"><span class="tag">논문 발표</span><h3>Mirroring Chart</h3><p>거울을 이용해 반사 없이 원거리 시력을 재는 iPad 시력검사 앱. 국제 학술지 Telemedicine and e-Health(2016)에 결과를 보고했습니다.</p><a class="more" href="#about">연구 내용 →</a></div>
+        <div class="card"><span class="tag">이전 개발</span><h3>근거리 시력표</h3><p>네모눈이 예전에 개발한 근거리 시력표입니다. 판매하지 않고 Johnson &amp; Johnson을 통해 무료로 배포되었습니다.</p></div>
       </div>
     </div>
   </div>
@@ -276,9 +276,9 @@ footer .brand{display:inline-flex;margin:0}
       <h2>What NemoNoon makes</h2>
       <div class="grid4">
         <div class="card"><span class="tag live">Free</span><h3>ReadingSpeed</h3><p>A reading speed test across print sizes, with Korean and English sentences.</p><a class="more" href="#readingspeed">Details and install →</a></div>
-        <div class="card"><span class="tag live">Free</span><h3>Color Vision Test</h3><p>Find the one circle of three that differs in color. Checks red, green and blue color vision separately.</p><a class="more" href="#colorvision">Details and install →</a></div>
-        <div class="card"><span class="tag">In development</span><h3>Near vision chart</h3><p>Checks near visual acuity with letters drawn at true size for the test distance. Coming to ReadingSpeed.</p></div>
-        <div class="card"><span class="tag">Planned</span><h3>Screen calibration for PC</h3><p>A one-time monitor calibration so the test shows exact print sizes on Windows and Mac.</p></div>
+        <div class="card"><span class="tag live">Free</span><h3>Color Vision Test</h3><p>Find the one circle of four that differs in color. Checks red, green and blue color vision separately.</p><a class="more" href="#colorvision">Details and install →</a></div>
+        <div class="card"><span class="tag">Published</span><h3>Mirroring Chart</h3><p>An iPad visual acuity app that uses a mirror to avoid screen glare. Results were reported in Telemedicine and e-Health (2016).</p><a class="more" href="#about">About the study →</a></div>
+        <div class="card"><span class="tag">Earlier work</span><h3>Near vision chart</h3><p>A near vision chart developed earlier by NemoNoon. It was not sold, but distributed free of charge through Johnson &amp; Johnson.</p></div>
       </div>
     </div>
   </div>
@@ -497,9 +497,9 @@ footer .brand{display:inline-flex;margin:0}
     <div class="wrap split">
       <div>
         <h1>Color Vision Test</h1>
-        <p class="lead">화면에 원 세 개가 나오면 색이 다른 하나를 누르는 색각검사 앱입니다. 적색(Protan)·녹색(Deutan)·청색(Tritan) 계열을 따로 검사해 각각 100점 만점의 점수로 보여 줍니다.</p>
+        <p class="lead">화면에 원 네 개가 나오면 색이 다른 하나를 누르는 색각검사 앱입니다. 적색(Protan)·녹색(Deutan)·청색(Tritan) 계열을 따로 검사해 각각 100점 만점의 점수로 보여 줍니다.</p>
         <ul class="list">
-          <li>세 원은 밝기가 같고 색상만 다르게 만들어, 명암이 아니라 색으로만 구별하도록 했습니다.</li>
+          <li>네 원은 밝기가 같고 색상만 다르게 만들어, 명암이 아니라 색으로만 구별하도록 했습니다.</li>
           <li>색은 색각이상에서 혼동되는 색 방향(CIE 혼동선)을 따라 고르고, 차이의 크기로 난이도를 나눴습니다.</li>
           <li>계열마다 쉬움·보통·어려움 단계를 거치고, 반복 횟수는 설정에서 바꿀 수 있습니다.</li>
           <li>모르면 Pass를 누릅니다. 결과는 계열별 점수로 표시됩니다.</li>
@@ -507,20 +507,17 @@ footer .brand{display:inline-flex;margin:0}
         </ul>
         <div class="btns"><a class="btn p js-cvt" href="#">Color Vision Test 열기</a><a class="btn o" href="#cvt-install">설치 방법</a></div>
       </div>
-      <div class="cvt"><svg viewBox="0 0 560 410" role="img" aria-label="색 하나가 다른 원 세 개가 보이는 색각검사 화면">
-<rect x="14" y="22" width="532" height="376" rx="30" fill="#000" opacity=".18"/>
-<rect x="8" y="8" width="532" height="376" rx="30" fill="#2a2433"/>
-<rect x="10" y="10" width="528" height="372" rx="28" fill="none" stroke="#6b6278" stroke-width="2"/>
-<rect x="32" y="32" width="484" height="328" rx="10" fill="#2b2b2b"/>
-<circle cx="20" cy="196" r="4" fill="#4a4256"/>
-<g font-family="Noto Sans KR,sans-serif" font-size="14" fill="#b8b8b8"><text x="50" y="60">Protan · Medium · 2 / 3</text></g>
-<g stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"><path d="M482 50 L498 66 M498 50 L482 66"/></g>
-<circle cx="150" cy="190" r="54" fill="#a9876f"/>
-<circle cx="274" cy="190" r="54" fill="#b98168"/>
-<circle cx="398" cy="190" r="54" fill="#a9876f"/>
-<rect x="234" y="296" width="80" height="38" rx="19" fill="none" stroke="#8a8a8a" stroke-width="2"/>
-<text x="274" y="321" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="16" fill="#d0d0d0">Pass</text>
-<g class="finger"><circle cx="300" cy="226" r="15" fill="#fff" opacity=".22"/><circle cx="300" cy="226" r="7" fill="#fff" opacity=".5"/></g>
+      <div class="cvt"><svg viewBox="0 0 344 640" role="img" aria-label="네 개의 원 중 하나의 색이 다른 색각검사 화면 (휴대폰 세로)">
+<rect x="10" y="12" width="324" height="620" rx="46" fill="#000" opacity=".2"/>
+<rect x="4" y="4" width="324" height="620" rx="46" fill="#1d1a22"/>
+<rect x="16" y="16" width="300" height="596" rx="36" fill="#2b2b2b"/>
+<rect x="128" y="28" width="76" height="20" rx="10" fill="#111"/>
+<g font-family="Nunito,Noto Sans KR,sans-serif" font-weight="800" font-size="25"><text x="36" y="132" fill="#d4b896">Protan</text><text x="142" y="132" fill="#5ac8fa">Easy</text><text x="218" y="132" fill="#4cd964">1</text></g>
+<circle cx="275" cy="124" r="25" fill="#f3a42a"/><path d="M266 115 L284 133 M284 115 L266 133" stroke="#5b2fc9" stroke-width="3" stroke-linecap="round"/>
+<circle cx="112" cy="300" r="58" fill="#9e1f77"/><circle cx="232" cy="300" r="58" fill="#7d3f87"/><circle cx="112" cy="420" r="58" fill="#9e1f77"/><circle cx="232" cy="420" r="58" fill="#9e1f77"/>
+<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e6e6"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient></defs>
+<rect x="88" y="540" width="156" height="44" rx="14" fill="url(#pg)"/>
+<text x="166" y="570" text-anchor="middle" font-family="Nunito,Noto Sans KR,sans-serif" font-weight="800" font-size="22" fill="#333">Pass</text>
 </svg></div>
     </div>
   </div>
@@ -550,27 +547,16 @@ footer .brand{display:inline-flex;margin:0}
     </div>
   </div>
   <div class="band">
-    <div class="wrap grid2" style="margin-top:0">
+    <div class="wrap">
       <div>
         <h2>검사하는 방법</h2>
         <ul class="list">
           <li>화면 밝기를 충분히 올리고, 야간 모드·블루라이트 필터·색 보정 기능은 끕니다.</li>
-          <li>원 세 개 중 색이 다른 하나를 누릅니다. 잘 모르겠으면 <b>Pass</b>를 누릅니다.</li>
+          <li>원 네 개 중 색이 다른 하나를 누릅니다. 잘 모르겠으면 <b>Pass</b>를 누릅니다.</li>
           <li>그만하려면 오른쪽 위 <b>X</b>를 누릅니다.</li>
           <li>끝나면 Protan·Deutan·Tritan 점수가 각각 빨강·초록·파랑으로 표시됩니다.</li>
         </ul>
-      </div>
-      <div>
-        <h2>점수 계산</h2>
-        <div class="scroll"><table class="score">
-          <thead><tr><th>단계</th><th>틀리거나 Pass할 때</th></tr></thead>
-          <tbody>
-            <tr><td>쉬움</td><td>−12점</td></tr>
-            <tr><td>보통</td><td>−7점</td></tr>
-            <tr><td>어려움</td><td>−3점</td></tr>
-          </tbody>
-        </table></div>
-        <p class="note">계열마다 100점에서 시작하며 0점 아래로는 내려가지 않습니다. 어려움 단계는 색각이 정상이어도 헷갈릴 수 있습니다.</p>
+        <p class="note">세 계열 모두 쉬움부터 어려움까지 진행되며, 어려움 단계는 색각이 정상이어도 헷갈릴 수 있습니다.</p>
         <p class="note">화면마다 색 표현이 달라 결과는 참고용입니다. 정확한 진단은 안과에서 색각검사를 받으세요.</p>
       </div>
     </div>
@@ -581,9 +567,9 @@ footer .brand{display:inline-flex;margin:0}
     <div class="wrap split">
       <div>
         <h1>Color Vision Test</h1>
-        <p class="lead">Three circles appear on the screen; tap the one whose color is different. Red (Protan), green (Deutan) and blue (Tritan) color vision are tested separately, each scored out of 100.</p>
+        <p class="lead">Four circles appear on the screen; tap the one whose color is different. Red (Protan), green (Deutan) and blue (Tritan) color vision are tested separately, each scored out of 100.</p>
         <ul class="list">
-          <li>The three circles have the same brightness and differ only in hue, so they can be told apart by color alone, not by light and dark.</li>
+          <li>The four circles have the same brightness and differ only in hue, so they can be told apart by color alone, not by light and dark.</li>
           <li>Colors are chosen along the directions that people with color vision deficiency confuse (CIE confusion lines), and the size of the difference sets the difficulty.</li>
           <li>Each type runs through easy, medium and hard levels; the number of repeats can be changed in Settings.</li>
           <li>Tap Pass if you are not sure. Results are shown as a score for each type.</li>
@@ -591,20 +577,17 @@ footer .brand{display:inline-flex;margin:0}
         </ul>
         <div class="btns"><a class="btn p js-cvt" href="#">Open Color Vision Test</a><a class="btn o" href="#cvt-install">How to install</a></div>
       </div>
-      <div class="cvt"><svg viewBox="0 0 560 410" role="img" aria-label="Color vision test screen with three circles, one of a different color">
-<rect x="14" y="22" width="532" height="376" rx="30" fill="#000" opacity=".18"/>
-<rect x="8" y="8" width="532" height="376" rx="30" fill="#2a2433"/>
-<rect x="10" y="10" width="528" height="372" rx="28" fill="none" stroke="#6b6278" stroke-width="2"/>
-<rect x="32" y="32" width="484" height="328" rx="10" fill="#2b2b2b"/>
-<circle cx="20" cy="196" r="4" fill="#4a4256"/>
-<g font-family="Noto Sans KR,sans-serif" font-size="14" fill="#b8b8b8"><text x="50" y="60">Protan · Medium · 2 / 3</text></g>
-<g stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"><path d="M482 50 L498 66 M498 50 L482 66"/></g>
-<circle cx="150" cy="190" r="54" fill="#a9876f"/>
-<circle cx="274" cy="190" r="54" fill="#b98168"/>
-<circle cx="398" cy="190" r="54" fill="#a9876f"/>
-<rect x="234" y="296" width="80" height="38" rx="19" fill="none" stroke="#8a8a8a" stroke-width="2"/>
-<text x="274" y="321" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="16" fill="#d0d0d0">Pass</text>
-<g class="finger"><circle cx="300" cy="226" r="15" fill="#fff" opacity=".22"/><circle cx="300" cy="226" r="7" fill="#fff" opacity=".5"/></g>
+      <div class="cvt"><svg viewBox="0 0 344 640" role="img" aria-label="Color vision test screen on a phone: four circles, one of a different color">
+<rect x="10" y="12" width="324" height="620" rx="46" fill="#000" opacity=".2"/>
+<rect x="4" y="4" width="324" height="620" rx="46" fill="#1d1a22"/>
+<rect x="16" y="16" width="300" height="596" rx="36" fill="#2b2b2b"/>
+<rect x="128" y="28" width="76" height="20" rx="10" fill="#111"/>
+<g font-family="Nunito,Noto Sans KR,sans-serif" font-weight="800" font-size="25"><text x="36" y="132" fill="#d4b896">Protan</text><text x="142" y="132" fill="#5ac8fa">Easy</text><text x="218" y="132" fill="#4cd964">1</text></g>
+<circle cx="275" cy="124" r="25" fill="#f3a42a"/><path d="M266 115 L284 133 M284 115 L266 133" stroke="#5b2fc9" stroke-width="3" stroke-linecap="round"/>
+<circle cx="112" cy="300" r="58" fill="#9e1f77"/><circle cx="232" cy="300" r="58" fill="#7d3f87"/><circle cx="112" cy="420" r="58" fill="#9e1f77"/><circle cx="232" cy="420" r="58" fill="#9e1f77"/>
+<defs><linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e6e6"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient></defs>
+<rect x="88" y="540" width="156" height="44" rx="14" fill="url(#pg2)"/>
+<text x="166" y="570" text-anchor="middle" font-family="Nunito,Noto Sans KR,sans-serif" font-weight="800" font-size="22" fill="#333">Pass</text>
 </svg></div>
     </div>
   </div>
@@ -634,27 +617,16 @@ footer .brand{display:inline-flex;margin:0}
     </div>
   </div>
   <div class="band">
-    <div class="wrap grid2" style="margin-top:0">
+    <div class="wrap">
       <div>
         <h2>How to take the test</h2>
         <ul class="list">
           <li>Turn the screen brightness up and switch off night mode, blue-light filters and color adjustment features.</li>
-          <li>Tap the circle whose color differs from the other two. If you are not sure, tap <b>Pass</b>.</li>
+          <li>Tap the circle whose color differs from the other three. If you are not sure, tap <b>Pass</b>.</li>
           <li>To stop, tap the <b>X</b> at the top right.</li>
           <li>At the end, Protan, Deutan and Tritan scores appear in red, green and blue.</li>
         </ul>
-      </div>
-      <div>
-        <h2>Scoring</h2>
-        <div class="scroll"><table class="score">
-          <thead><tr><th>Level</th><th>Wrong answer or Pass</th></tr></thead>
-          <tbody>
-            <tr><td>Easy</td><td>−12</td></tr>
-            <tr><td>Medium</td><td>−7</td></tr>
-            <tr><td>Hard</td><td>−3</td></tr>
-          </tbody>
-        </table></div>
-        <p class="note">Each type starts at 100 and never drops below 0. The hard level can be tricky even with normal color vision.</p>
+        <p class="note">Each type runs from easy to hard; the hard level can be tricky even with normal color vision.</p>
         <p class="note">Screens reproduce color differently, so results are for reference only. For a diagnosis, have your color vision tested by an eye doctor.</p>
       </div>
     </div>
@@ -679,13 +651,32 @@ footer .brand{display:inline-flex;margin:0}
     <div class="wrap">
       <h2>하는 일</h2>
       <div class="mean">
-        <div><h3>눈 검사 소프트웨어</h3><p>ReadingSpeed, Color Vision Test 같은 검사·평가 앱을 무료로 배포합니다. 시선 추적을 이용한 독해 훈련 프로그램도 연구하고 있습니다.</p></div>
+        <div><h3>눈 검사 소프트웨어</h3><p>ReadingSpeed, Color Vision Test 같은 검사·평가 앱을 무료로 배포하고, 시력검사 앱 연구를 국제 학술지에 보고했습니다. 시선 추적을 이용한 독해 훈련 프로그램도 연구하고 있습니다.</p></div>
         <div><h3>게임</h3><p>우리 역사와 신화를 바탕으로 한 모바일·PC 게임을 Unity로 만들고 있습니다. 스토어에 출시한 뒤 이곳에서 소개하겠습니다.</p></div>
         <div><h3>책과 교육</h3><p>안과 광학을 예제로 풀어 쓴 『예제로 이해하는 안과광학』(2017)을 펴냈고, 안과 의사를 위한 광학 책을 함께 쓰고 있습니다.</p></div>
       </div>
     </div>
   </div>
   <div class="band">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2>연구와 논문</h2>
+        <p>네모눈의 검사 앱은 진료실의 표준 검사와 비교해 검증하는 것을 원칙으로 합니다. 거울 반사 방식의 iPad 시력검사 앱 <b>Mirroring Chart</b>는 국제 학술지에 결과를 보고했습니다.</p>
+        <ul class="list">
+          <li>iPad 화면을 거울에 비춰 보게 해 화면 반사(눈부심)를 줄이고, 좁은 공간에서도 검사 거리를 확보했습니다.</li>
+          <li>글자를 무작위로 보여 주어 시력표를 외워서 읽는 효과를 막았습니다.</li>
+          <li>Snellen, Tumbling E, Landolt C, 숫자 시력표를 담았습니다.</li>
+          <li>정상 시력 성인 43명에서 표준 ETDRS 시력표와 비교했을 때, Snellen과 숫자 시력표는 의미 있는 차이가 없었습니다.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>논문</h3>
+        <p style="margin-bottom:6px">Rhiu S, Lee HJ, Goo YS, Cho K, <b>Kim JH</b>. Visual Acuity Testing Using a Random Method Visual Acuity Application. <i>Telemedicine and e-Health</i>. 2016;22(3).</p>
+        <p class="note"><a href="https://doi.org/10.1089/tmj.2015.0073">doi.org/10.1089/tmj.2015.0073</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="band pale">
     <div class="wrap grid2" style="margin-top:0">
       <div class="box">
         <h3>대표</h3>
@@ -696,7 +687,6 @@ footer .brand{display:inline-flex;margin:0}
         <h3>연락처</h3>
         <table><tbody>
           <tr><td>이메일</td><td>squareeye@naver.com</td></tr>
-          <tr><td>GitHub</td><td><a href="https://github.com/Phaaco">github.com/Phaaco</a></td></tr>
           <tr><td>사업자등록번호</td><td>407-87-00764</td></tr>
         </tbody></table>
       </div>
@@ -718,13 +708,32 @@ footer .brand{display:inline-flex;margin:0}
     <div class="wrap">
       <h2>What we do</h2>
       <div class="mean">
-        <div><h3>Eye-testing software</h3><p>We release test and assessment apps such as ReadingSpeed and Color Vision Test for free, and we are researching a reading training program that uses eye tracking.</p></div>
+        <div><h3>Eye-testing software</h3><p>We release test and assessment apps such as ReadingSpeed and Color Vision Test for free, have published a study of our visual acuity app, and we are researching a reading training program that uses eye tracking.</p></div>
         <div><h3>Games</h3><p>We are building mobile and PC games in Unity, drawn from Korean history and mythology. They will appear here once they are out on the app stores.</p></div>
         <div><h3>Books and teaching</h3><p>Our founder wrote a worked-example guide to ophthalmic optics (2017, in Korean) and is co-writing an optics book for ophthalmologists.</p></div>
       </div>
     </div>
   </div>
   <div class="band">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2>Research</h2>
+        <p>We validate our test apps against standard clinical tests. <b>Mirroring Chart</b>, an iPad visual acuity app viewed through a mirror, was reported in an international peer-reviewed journal.</p>
+        <ul class="list">
+          <li>The patient views the iPad through a mirror, which reduces screen glare and gives a full test distance in a small room.</li>
+          <li>Letters are presented in random order so the chart cannot be memorized.</li>
+          <li>It includes Snellen, Tumbling E, Landolt C and number charts.</li>
+          <li>In 43 adults with normal vision, the Snellen and number charts showed no significant difference from the standard ETDRS chart.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Publication</h3>
+        <p style="margin-bottom:6px">Rhiu S, Lee HJ, Goo YS, Cho K, <b>Kim JH</b>. Visual Acuity Testing Using a Random Method Visual Acuity Application. <i>Telemedicine and e-Health</i>. 2016;22(3).</p>
+        <p class="note"><a href="https://doi.org/10.1089/tmj.2015.0073">doi.org/10.1089/tmj.2015.0073</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="band pale">
     <div class="wrap grid2" style="margin-top:0">
       <div class="box">
         <h3>Founder</h3>
@@ -735,7 +744,6 @@ footer .brand{display:inline-flex;margin:0}
         <h3>Contact</h3>
         <table><tbody>
           <tr><td>Email</td><td>squareeye@naver.com</td></tr>
-          <tr><td>GitHub</td><td><a href="https://github.com/Phaaco">github.com/Phaaco</a></td></tr>
           <tr><td>Business reg. no.</td><td>407-87-00764 (Korea)</td></tr>
         </tbody></table>
       </div>
@@ -754,7 +762,7 @@ footer .brand{display:inline-flex;margin:0}
         <p class="lead">ReadingSpeed는 광고 없이 무료로 배포됩니다. 후원금은 다음 일에 씁니다.</p>
         <ul class="list">
           <li>앱 호스팅과 도메인 비용</li>
-          <li>근거리 시력표 등 새 검사 기능</li>
+          <li>새 검사 기능 개발</li>
           <li>PC용 화면 보정 기능 개발</li>
           <li>한국어·영어 검사 문장 세트 보강</li>
         </ul>
@@ -778,7 +786,7 @@ footer .brand{display:inline-flex;margin:0}
         <p class="lead">ReadingSpeed is free and has no ads. Your support pays for:</p>
         <ul class="list">
           <li>App hosting and domain costs</li>
-          <li>New tests such as the near vision chart</li>
+          <li>New test features</li>
           <li>Screen calibration for PC</li>
           <li>More Korean and English test sentences</li>
         </ul>
@@ -803,7 +811,7 @@ footer .brand{display:inline-flex;margin:0}
     <div><a class="brand" href="#home" aria-label="NemoNoon"><svg viewBox="0 0 354 272"><use href="#logo" width="354" height="272"/></svg></a><p style="margin-top:12px"><span class="ko">주식회사 네모눈</span><span class="en">NemoNoon Inc.</span><br><span class="ko">사업자등록번호</span><span class="en">Business reg. no.</span> 407-87-00764<br>squareeye@naver.com</p></div>
     <div><h3><span class="ko">앱</span><span class="en">App</span></h3><a href="#readingspeed">ReadingSpeed</a><a href="#colorvision">Color Vision Test</a><a href="#install"><span class="ko">설치 방법</span><span class="en">How to install</span></a></div>
     <div><h3><span class="ko">네모눈</span><span class="en">NemoNoon</span></h3><a href="#about"><span class="ko">회사 소개</span><span class="en">About</span></a><a href="#donate"><span class="ko">후원</span><span class="en">Support</span></a></div>
-    <div><h3><span class="ko">연락</span><span class="en">Contact</span></h3><a href="https://github.com/Phaaco">GitHub</a><span>squareeye@naver.com</span></div>
+    <div><h3><span class="ko">연락</span><span class="en">Contact</span></h3><span>squareeye@naver.com</span></div>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -812,8 +820,8 @@ footer .brand{display:inline-flex;margin:0}
 {
   // ===== 실제 주소는 여기만 바꾸면 됩니다 (현재 값은 예시) =====
   const LINKS = {
-    app: "https://readingspeed.netlify.app",            // ReadingSpeed
-    cvt: "https://delicate-pony-21a0a3.netlify.app"     // Color Vision Test
+    app: "https://readingspeedtest.netlify.app",            // ReadingSpeed
+    cvt: "https://color-vision-test.netlify.app"     // Color Vision Test
   };
   const $ = id => document.getElementById(id);
   const all = sel => [...document.querySelectorAll(sel)];
