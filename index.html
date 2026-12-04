@@ -88,6 +88,8 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);verti
 th{font-weight:700;color:var(--soft);font-size:14px}
 td:first-child{font-weight:700;white-space:nowrap}
 .note{font-size:13px;color:var(--soft)}
+.topoframe{display:block;width:100%;min-height:900px;border:0;background:#fff}
+.topohd{padding-bottom:18px}.topohd .btns{margin-top:12px}
 .purple .note{color:#d9c8e8}
 .game{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin-top:24px}
 .game .fig{min-height:320px}
@@ -148,6 +150,7 @@ footer .brand{display:inline-flex;margin:0}
       <a href="#home" data-v="home"><span class="ko">홈</span><span class="en">Home</span></a>
       <a href="#readingspeed" data-v="readingspeed">ReadingSpeed</a>
       <a href="#colorvision" data-v="colorvision"><span class="ko">색각검사</span><span class="en">Color Vision</span></a>
+      <a href="#topo" data-v="topo"><span class="ko">각막지형도</span><span class="en">Topography</span></a>
       <a href="#about" data-v="about"><span class="ko">회사 소개</span><span class="en">About</span></a>
       <a href="#donate" data-v="donate"><span class="ko">후원</span><span class="en">Support</span></a>
       <button class="langbtn" type="button" id="lang" aria-label="Language"><span class="ko">EN</span><span class="en">한국어</span></button>
@@ -634,6 +637,25 @@ footer .brand{display:inline-flex;margin:0}
 </div>
 </section>
 
+<!-- TOPOGRAPHY -->
+<section class="view" id="v-topo">
+  <div class="band topohd"><div class="wrap">
+    <div class="ko" lang="ko">
+      <h1>각막지형도 판독기</h1>
+      <p class="lead">Galilei·Pentacam 검사 화면 캡처를 올리면 숫자를 자동으로 읽어 원추각막 선별 판정과 굴절교정수술 적합성(RSB·PTA·ERSS)을 계산합니다. 이미지는 브라우저 안에서만 처리되며 어디에도 전송·저장되지 않습니다.</p>
+      <p class="note">안과 의료진의 판독을 돕는 참고용 도구이며 진단을 대신하지 않습니다. 판정 기준은 문헌값을 기본으로 하고, 사용자가 직접 바꿀 수 있습니다.</p>
+      <div class="btns"><a class="btn o" href="topo/" target="_blank" rel="noopener">새 창에서 열기</a></div>
+    </div>
+    <div class="en" lang="en">
+      <h1>Corneal Topography Reader</h1>
+      <p class="lead">Upload Galilei or Pentacam screen captures. The numbers are read automatically, then keratoconus screening and refractive surgery suitability (RSB, PTA, ERSS) are calculated. Images are processed only in your browser and are never sent or stored.</p>
+      <p class="note">A reference tool to support reading by eye care professionals; it does not replace diagnosis. Default criteria come from the literature and can be changed by the user. The tool's interface is in Korean.</p>
+      <div class="btns"><a class="btn o" href="topo/" target="_blank" rel="noopener">Open in a new window</a></div>
+    </div>
+  </div></div>
+  <iframe class="topoframe" id="topoframe" title="각막지형도 판독기 / Corneal Topography Reader" loading="lazy"></iframe>
+</section>
+
 <!-- ABOUT -->
 <section class="view" id="v-about">
 <div class="ko" lang="ko">
@@ -839,7 +861,7 @@ footer .brand{display:inline-flex;margin:0}
   $("lang").addEventListener("click", () => setLang(en() ? "ko" : "en"));
 
   // 라우팅 (#install은 ReadingSpeed 화면 안의 위치)
-  const views = ["home","readingspeed","colorvision","about","donate"];
+  const views = ["home","readingspeed","colorvision","topo","about","donate"];
   const show = () => {
     const h = location.hash.slice(1);
     const v = h==="install" ? "readingspeed" : h==="cvt-install" ? "colorvision" : (views.includes(h) ? h : "home");
@@ -848,7 +870,13 @@ footer .brand{display:inline-flex;margin:0}
     const sec = h==="install" ? "#v-readingspeed" : h==="cvt-install" ? "#v-colorvision" : null;
     if(sec){ const box = all(sec+" .install").find(x => x.offsetParent); if(box) box.scrollIntoView(); } else window.scrollTo(0,0);
   };
-  window.addEventListener("hashchange", show); show();
+  // 각막지형도 판독기: 탭을 처음 열 때만 불러오고, 내용 높이에 맞춰 늘림
+  const tf = $("topoframe");
+  const fitTopo = () => { try { const d = tf.contentDocument; if (d && d.documentElement) tf.style.height = Math.max(900, d.documentElement.scrollHeight) + "px"; } catch(_) {} };
+  tf.addEventListener("load", () => { fitTopo(); try { const ro = new tf.contentWindow.ResizeObserver(fitTopo); ro.observe(tf.contentDocument.documentElement); } catch(_) {} });
+  const showTopo = () => { if (location.hash === "#topo" && !tf.getAttribute("src")) tf.src = "topo/"; };
+  window.addEventListener("hashchange", showTopo);
+  window.addEventListener("hashchange", show); show(); showTopo();
 
   // 앱 링크
   all(".js-app").forEach(a => a.href = LINKS.app);
