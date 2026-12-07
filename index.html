@@ -644,13 +644,13 @@ footer .brand{display:inline-flex;margin:0}
       <h1>각막지형도 판독기</h1>
       <p class="lead">Galilei·Pentacam 검사 화면 캡처를 올리면 숫자를 자동으로 읽어 원추각막 선별 판정과 굴절교정수술 적합성(RSB·PTA·ERSS)을 계산합니다. 이미지는 브라우저 안에서만 처리되며 어디에도 전송·저장되지 않습니다.</p>
       <p class="note">안과 의료진의 판독을 돕는 참고용 도구이며 진단을 대신하지 않습니다. 판정 기준은 문헌값을 기본으로 하고, 사용자가 직접 바꿀 수 있습니다.</p>
-      <div class="btns"><a class="btn o" href="topo/" target="_blank" rel="noopener">새 창에서 열기</a></div>
+      <div class="btns"><a class="btn o" href="topo/index_topo.html" target="_blank" rel="noopener">새 창에서 열기</a></div>
     </div>
     <div class="en" lang="en">
       <h1>Corneal Topography Reader</h1>
       <p class="lead">Upload Galilei or Pentacam screen captures. The numbers are read automatically, then keratoconus screening and refractive surgery suitability (RSB, PTA, ERSS) are calculated. Images are processed only in your browser and are never sent or stored.</p>
       <p class="note">A reference tool to support reading by eye care professionals; it does not replace diagnosis. Default criteria come from the literature and can be changed by the user. The tool's interface is in Korean.</p>
-      <div class="btns"><a class="btn o" href="topo/" target="_blank" rel="noopener">Open in a new window</a></div>
+      <div class="btns"><a class="btn o" href="topo/index_topo.html" target="_blank" rel="noopener">Open in a new window</a></div>
     </div>
   </div></div>
   <iframe class="topoframe" id="topoframe" title="각막지형도 판독기 / Corneal Topography Reader" loading="lazy"></iframe>
@@ -874,7 +874,7 @@ footer .brand{display:inline-flex;margin:0}
   const tf = $("topoframe");
   const fitTopo = () => { try { const d = tf.contentDocument; if (d && d.documentElement) tf.style.height = Math.max(900, d.documentElement.scrollHeight) + "px"; } catch(_) {} };
   tf.addEventListener("load", () => { fitTopo(); try { const ro = new tf.contentWindow.ResizeObserver(fitTopo); ro.observe(tf.contentDocument.documentElement); } catch(_) {} });
-  const showTopo = () => { if (location.hash === "#topo" && !tf.getAttribute("src")) tf.src = "topo/"; };
+  const showTopo = () => { if (location.hash === "#topo" && !tf.getAttribute("src")) tf.src = "topo/index_topo.html"; };
   window.addEventListener("hashchange", showTopo);
   // 각막지형도 탭에서는 판독기 바깥(소개 영역 등)에 놓은 이미지도 판독기로 넘김
   const topoOn = () => location.hash === "#topo";
