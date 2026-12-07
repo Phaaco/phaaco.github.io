@@ -876,6 +876,12 @@ footer .brand{display:inline-flex;margin:0}
   tf.addEventListener("load", () => { fitTopo(); try { const ro = new tf.contentWindow.ResizeObserver(fitTopo); ro.observe(tf.contentDocument.documentElement); } catch(_) {} });
   const showTopo = () => { if (location.hash === "#topo" && !tf.getAttribute("src")) tf.src = "topo/"; };
   window.addEventListener("hashchange", showTopo);
+  // 각막지형도 탭에서는 판독기 바깥(소개 영역 등)에 놓은 이미지도 판독기로 넘김
+  const topoOn = () => location.hash === "#topo";
+  const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
+  window.addEventListener("dragover", e => { if (topoOn() && hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
+  window.addEventListener("drop", e => { if (!topoOn() || !hasFiles(e)) return; e.preventDefault();
+    try { tf.contentWindow.topoHandleFiles(e.dataTransfer.files); tf.scrollIntoView({behavior:"smooth"}); } catch(_) {} });
   window.addEventListener("hashchange", show); show(); showTopo();
 
   // 앱 링크
